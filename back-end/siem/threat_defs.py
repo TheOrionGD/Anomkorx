@@ -1,5 +1,5 @@
 """
-Centralized threat definitions and detection signatures for OrionGD/AegisNet-IDS.
+Centralized threat definitions and detection signatures for OrionGD/Anomkorx.
 Used by both the Threat Simulation Engine and the Rule Generator.
 """
 

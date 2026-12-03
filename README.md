@@ -1,4 +1,4 @@
-# AegisNet-IDS
+# Anomkorx
 ```text
  █████╗ ███████╗ ██████╗ ██╗███████╗███╗   ██╗███████╗████████╗     ██╗██████╗  ██████╗
 ██╔══██╗██╔════╝██╔════╝ ██║██╔════╝████╗  ██║██╔════╝╚══██╔══╝     ██║██╔══██╗██╔════╝
@@ -24,10 +24,10 @@ A comprehensive, real-time intrusion detection, event correlation, and automated
 
 ## Executive Summary
 
-AegisNet CNS is an enterprise-grade Security Information and Event Management (SIEM) and Security Orchestration, Automation, and Response (SOAR) platform integrated with real-time Intrusion Detection System (IDS) engines. By combining signature-based network inspection (Snort 3) with unsupervised Machine Learning (Isolation Forest) and stateful graph-based correlation (NetworkX), AegisNet CNS provides security analysts with sub-second threat detection, incident grouping, and automated active mitigation.
+Anomkorx CNS is an enterprise-grade Security Information and Event Management (SIEM) and Security Orchestration, Automation, and Response (SOAR) platform integrated with real-time Intrusion Detection System (IDS) engines. By combining signature-based network inspection (Snort 3) with unsupervised Machine Learning (Isolation Forest) and stateful graph-based correlation (NetworkX), Anomkorx CNS provides security analysts with sub-second threat detection, incident grouping, and automated active mitigation.
 
 ### High-Fidelity Hybrid Detection
-Unlike traditional security platforms that analyze offline network logs retrospectively, AegisNet CNS performs **in-line live packet capture** using libpcap (Npcap on Windows) and routes raw traffic through Snort 3. The generated alert streams are enriched dynamically with ML anomaly scores, enabling the system to block known exploits using signatures while flagging novel zero-day threats through behavioral profiling.
+Unlike traditional security platforms that analyze offline network logs retrospectively, Anomkorx CNS performs **in-line live packet capture** using libpcap (Npcap on Windows) and routes raw traffic through Snort 3. The generated alert streams are enriched dynamically with ML anomaly scores, enabling the system to block known exploits using signatures while flagging novel zero-day threats through behavioral profiling.
 
 ### Key Architectural Pillars
 - **Zero-Latency Alert Ingestion**: Persistent log tailing using an offset-tracked bridge daemon that streams alerts to Redis Streams and FastAPI.
@@ -40,9 +40,9 @@ Unlike traditional security platforms that analyze offline network logs retrospe
 
 ## Developer Story
 
-AegisNet-IDS (CNS: Cryptography and Network Security) was conceived to solve the classic security engineer's dilemma: **alert fatigue** versus **coverage gaps**. In typical corporate infrastructure, Security Operations Centers (SOCs) are inundated with thousands of false positives and signature matches daily, while still remaining blind to zero-day attacks.
+Anomkorx (CNS: Cryptography and Network Security) was conceived to solve the classic security engineer's dilemma: **alert fatigue** versus **coverage gaps**. In typical corporate infrastructure, Security Operations Centers (SOCs) are inundated with thousands of false positives and signature matches daily, while still remaining blind to zero-day attacks.
 
-We built this project to prove that modern intrusion detection can be stateful, proactive, and automated. By pairing the signature-matching precision of Snort 3 with the unsupervised anomaly profiling of an Isolation Forest machine learning model, AegisNet-IDS detects both known exploits and unknown anomalies. 
+We built this project to prove that modern intrusion detection can be stateful, proactive, and automated. By pairing the signature-matching precision of Snort 3 with the unsupervised anomaly profiling of an Isolation Forest machine learning model, Anomkorx detects both known exploits and unknown anomalies. 
 
 To bridge the gap between detection and response, the system utilizes a persistent event-driven architecture using Redis Streams and Python. The stateful correlation engine uses network graphs (via NetworkX) to track attacker progression across the kill chain (Reconnaissance, Delivery, Anomaly, and Action) over a rolling 5-minute window. When a multi-stage attack pattern matches, the SOAR engine triggers automated firewalls drops (using Linux iptables or Windows netsh drivers) in under 2 seconds. The result is a resilient, enterprise-grade hybrid security framework designed for modern virtualized and physical infrastructure.
 
@@ -200,7 +200,7 @@ sequenceDiagram
 
 ## Technology Stack
 
-The following matrix documents the libraries, tools, and platforms that form AegisNet CNS:
+The following matrix documents the libraries, tools, and platforms that form Anomkorx CNS:
 
 | Component | Technology | Version | Purpose / Implementation Notes |
 | :--- | :--- | :--- | :--- |
@@ -227,7 +227,7 @@ The following matrix documents the libraries, tools, and platforms that form Aeg
 ## Project Directory & File Structure
 
 ```
-AegisNet-IDS/
+Anomkorx/
 ├── back-end/                         # Python FastAPI API & Core SIEM Workers
 │   ├── api/                          # REST & WebSockets interface endpoints
 │   ├── core/                         # ML Engine, SOAR Response, & Event Bus pipelines
@@ -245,20 +245,20 @@ AegisNet-IDS/
 
 ### Snort 3 Ingestion Bridge
 
-The Snort Bridge Daemon ([snort_bridge.py](file:///e:/GitHub-Repos/AegisNet-IDS/back-end/core/snort_bridge.py)) serves as the primary system ingestion interface. Running locally as a background daemon, it is designed for high-availability log forwarding:
+The Snort Bridge Daemon ([snort_bridge.py](file:///e:/GitHub-Repos/Anomkorx/back-end/core/snort_bridge.py)) serves as the primary system ingestion interface. Running locally as a background daemon, it is designed for high-availability log forwarding:
 
-1. **Stateful Offset Tracking**: Tailing files in production is risky due to application restarts and log rotations. The bridge creates a pointer file ([alert_json.txt.pointer](file:///e:/GitHub-Repos/AegisNet-IDS/alert_json.txt.pointer)) that saves the exact byte position in the file. Upon restart, it reads the pointer and performs a `.seek(offset)` to avoid repeating alerts.
+1. **Stateful Offset Tracking**: Tailing files in production is risky due to application restarts and log rotations. The bridge creates a pointer file ([alert_json.txt.pointer](file:///e:/GitHub-Repos/Anomkorx/alert_json.txt.pointer)) that saves the exact byte position in the file. Upon restart, it reads the pointer and performs a `.seek(offset)` to avoid repeating alerts.
 2. **Rotation Awareness**: If the target log file size drops below the current pointer position, the bridge automatically identifies a log rotation, closes the existing handle, resets the pointer to 0, and opens the new file.
-3. **Data Normalization**: It maps the Snort JSON schema to the AegisNet Unified Event Schema:
+3. **Data Normalization**: It maps the Snort JSON schema to the Anomkorx Unified Event Schema:
    - Snort rule priority values are mapped dynamically to standard threat levels: `Priority 1` $\rightarrow$ `HIGH`, `Priority 2` $\rightarrow$ `MEDIUM`, `Priority 3` $\rightarrow$ `LOW`.
    - Raw packet fields (`src_addr`, `dst_addr`, `proto`) are normalized, and the complete Snort metadata is packaged in the `raw` JSON field.
 4. **Resiliency Mode**: If the core SIEM API is offline, the bridge enqueues alerts in a local memory buffer and publishes them to the Redis event bus if reachable. This keeps ingestion running without dropping alerts during API upgrades.
 
 ### Machine Learning Engine (MLEngine)
 
-The system features real-time unsupervised anomaly detection, driven by the custom [MLEngine](file:///e:/GitHub-Repos/AegisNet-IDS/back-end/core/ml_engine.py). It uses an **Isolation Forest** model to flag outlier activity that doesn't match standard traffic profiles:
+The system features real-time unsupervised anomaly detection, driven by the custom [MLEngine](file:///e:/GitHub-Repos/Anomkorx/back-end/core/ml_engine.py). It uses an **Isolation Forest** model to flag outlier activity that doesn't match standard traffic profiles:
 
-- **Aggregated Window Features**: Rather than examining packets in isolation, the feature engineer ([feature_engineering.py](file:///e:/GitHub-Repos/AegisNet-IDS/back-end/ml_services/feature_engineering.py)) evaluates traffic vectors within a rolling window:
+- **Aggregated Window Features**: Rather than examining packets in isolation, the feature engineer ([feature_engineering.py](file:///e:/GitHub-Repos/Anomkorx/back-end/ml_services/feature_engineering.py)) evaluates traffic vectors within a rolling window:
   - **Packet Volume**: Total counts, rates per second, and rate-of-change statistics.
   - **Packet Length Profile**: Minimum, maximum, average, and standard deviation of packet lengths.
   - **Entropy Profile**: Shannon entropy of destination IP addresses, which identifies random target scanning or multi-destination beaconing.
@@ -269,7 +269,7 @@ The system features real-time unsupervised anomaly detection, driven by the cust
 
 ### Stateful Correlation Engine
 
-Individual alerts can cause alert fatigue in security teams. The AegisNet SIEM Correlation Engine ([correlation_engine.py](file:///e:/GitHub-Repos/AegisNet-IDS/back-end/siem/correlation_engine.py)) uses graph theory to group alerts into multi-stage incidents:
+Individual alerts can cause alert fatigue in security teams. The Anomkorx SIEM Correlation Engine ([correlation_engine.py](file:///e:/GitHub-Repos/Anomkorx/back-end/siem/correlation_engine.py)) uses graph theory to group alerts into multi-stage incidents:
 
 1. **Graph Construction**: The engine builds a directed graph (using `NetworkX`) for each source IP. Alerts are represented as nodes, and temporal edges are created between events occurring within 120 seconds of each other.
 2. **Tactical Windows**: States are maintained in-memory for 5 minutes (300 seconds). After this window, stale graphs are cleared automatically to keep memory consumption low.
@@ -282,7 +282,7 @@ Individual alerts can cause alert fatigue in security teams. The AegisNet SIEM C
 
 ### SOAR Active Mitigation Engine
 
-The SOAR Response Engine ([response_engine.py](file:///e:/GitHub-Repos/AegisNet-IDS/back-end/core/response_engine.py)) handles automated mitigation. It evaluates security incidents and executes response playbooks:
+The SOAR Response Engine ([response_engine.py](file:///e:/GitHub-Repos/Anomkorx/back-end/core/response_engine.py)) handles automated mitigation. It evaluates security incidents and executes response playbooks:
 
 - **Firewall Drivers**: The engine uses an abstract `FirewallDriver` interface to support multiple platforms:
   - **Linux Driver**: Interacts with `iptables` to insert drop rules dynamically.
@@ -315,8 +315,8 @@ Follow these steps to configure a local development environment:
 #### 1. Repository Initialization
 Clone the repository and navigate to the project directory:
 ```bash
-git clone https://github.com/TheOrionGD/AegisNet-IDS.git
-cd AegisNet-IDS
+git clone https://github.com/TheOrionGD/Anomkorx.git
+cd Anomkorx
 ```
 
 #### 2. Backend Environment Setup
@@ -371,7 +371,7 @@ npm run dev
 ```
 Open a browser and navigate to `http://localhost:5173` to access the SOC dashboard. Default credentials:
 - **Username**: `admin`
-- **Password**: `AEGISNET-IDS@SECURE`
+- **Password**: `Anomkorx@SECURE`
 
 ---
 
@@ -388,7 +388,7 @@ To monitor virtual machines running in a virtual environment (like VMware Workst
          /                       \
         v                         v
 +--------------+           +--------------+
-|  Target VM   |           | AegisNet IDS |
+|  Target VM   |           | Anomkorx IDS |
 |  (User / IP) |           |  Monitor VM  |
 +--------------+           +--------------+
 ```
@@ -425,7 +425,7 @@ Follow these steps to configure the virtual network:
 
 ### Docker Production Deployment
 
-For production deployments, AegisNet CNS uses Docker Compose profiles to split infrastructure databases from core analytical microservices.
+For production deployments, Anomkorx CNS uses Docker Compose profiles to split infrastructure databases from core analytical microservices.
 
 ```bash
 # 1. Start persistent data stores (Redis, Postgres)
@@ -447,7 +447,7 @@ docker-compose --profile core up -d
 
 ### System Configuration (config.yaml)
 
-The central configuration options are managed in [config.yaml](file:///e:/GitHub-Repos/AegisNet-IDS/config/config.yaml). The table below lists the configurable parameters:
+The central configuration options are managed in [config.yaml](file:///e:/GitHub-Repos/Anomkorx/config/config.yaml). The table below lists the configurable parameters:
 
 | Config Key Path | Data Type | Default Value | Purpose / Operational Impact |
 | :--- | :--- | :--- | :--- |
@@ -480,7 +480,7 @@ All API endpoints require a valid JWT token passed in the authorization header, 
     ```json
     {
       "username": "analyst_john",
-      "email": "john@aegisnet.local",
+      "email": "john@anomkorx.local",
       "password": "SecurePassword123!",
       "role": "analyst"
     }
@@ -650,7 +650,7 @@ The React dashboard connects to `/ws/events` to receive real-time JSON event str
 
 ## Threat Simulation & Verification Procedures
 
-The platform includes a Threat Simulation Engine ([threat_simulator.py](file:///e:/GitHub-Repos/AegisNet-IDS/scripts/threat_simulator.py)) to test detection and mitigation playbooks in a controlled environment.
+The platform includes a Threat Simulation Engine ([threat_simulator.py](file:///e:/GitHub-Repos/Anomkorx/scripts/threat_simulator.py)) to test detection and mitigation playbooks in a controlled environment.
 
 ```
                   +--------------------------------+
@@ -675,8 +675,8 @@ Once the baseline traffic is logged in the database, trigger model training:
 python back-end/ml_services/train_model.py
 ```
 Verify that the output binaries are updated:
-* [isolation_forest.joblib](file:///e:/GitHub-Repos/AegisNet-IDS/models/isolation_forest.joblib)
-* [scaler.joblib](file:///e:/GitHub-Repos/AegisNet-IDS/models/scaler.joblib)
+* [isolation_forest.joblib](file:///e:/GitHub-Repos/Anomkorx/models/isolation_forest.joblib)
+* [scaler.joblib](file:///e:/GitHub-Repos/Anomkorx/models/scaler.joblib)
 
 ---
 
@@ -722,14 +722,14 @@ python scripts/threat_simulator.py --mode live --target 192.168.8.100 --attack c
 
 ## Security, Controls & Compliance
 
-AegisNet CNS is designed to follow standard security compliance controls (such as SOC 2 Type II, ISO 27001, and NIST 800-53):
+Anomkorx CNS is designed to follow standard security compliance controls (such as SOC 2 Type II, ISO 27001, and NIST 800-53):
 
 - **Data Sanitization**: All incoming inputs, parameter strings, and IP addresses are parsed and sanitized using explicit models (`pydantic` schemas) to block SQL injection and OS command injection attacks.
 - **Role-Based Access Control (RBAC)**: User privileges are enforced via decorators at the API routing layer:
   - `analyst`: Can view alerts, incidents, anomalies, and logs.
   - `admin`: Full administrative access, including configuring SOAR rules, initiating ML retraining, and managing users.
 - **Cryptographic Security**: Passwords are hashed using `bcrypt` with 12 computational rounds. Session authorization is managed via JWT tokens signed with `HMAC-SHA256` keys.
-- **Secure Encrypted Communication**: Includes shell scripts ([generate_ssl.sh](file:///e:/GitHub-Repos/AegisNet-IDS/generate_ssl.sh)) to generate local TLS certificates. This ensures all REST API traffic, WebSocket streams, and dashboard interfaces run over encrypted HTTPS/WSS channels.
+- **Secure Encrypted Communication**: Includes shell scripts ([generate_ssl.sh](file:///e:/GitHub-Repos/Anomkorx/generate_ssl.sh)) to generate local TLS certificates. This ensures all REST API traffic, WebSocket streams, and dashboard interfaces run over encrypted HTTPS/WSS channels.
 
 ---
 
@@ -739,11 +739,11 @@ The table below describes common troubleshooting scenarios:
 
 | Diagnostic Symptom | Probable Root Cause | Verification Command & Solution |
 | :--- | :--- | :--- |
-| **No alerts appear in the dashboard feed** | Snort is not capturing packets on the correct interface, or the bridge is stopped. | Run `snort --list-interfaces` in a terminal. Verify that the active adapter ID matches the configuration in [config.yaml](file:///e:/GitHub-Repos/AegisNet-IDS/config/config.yaml). |
+| **No alerts appear in the dashboard feed** | Snort is not capturing packets on the correct interface, or the bridge is stopped. | Run `snort --list-interfaces` in a terminal. Verify that the active adapter ID matches the configuration in [config.yaml](file:///e:/GitHub-Repos/Anomkorx/config/config.yaml). |
 | **Backend boot crashes on port conflicts** | Uvicorn is trying to bind to a port that is already in use by another service (e.g., port 2346). | Run `netstat -ano \| findstr 2346` (Windows) or `ss -lptn \| grep 2346` (Linux). Kill the blocking process or set a new `API_PORT` in your `.env` file. |
 | **MongoDB Atlas connection timeout** | The host IP is not added to the MongoDB Atlas network access IP whitelist, or credentials are invalid. | Log in to the MongoDB Atlas dashboard. Navigate to **Network Access**, click **Add IP Address**, and add your public IP or choose `0.0.0.0/0` for testing. |
 | **CORS errors in the web browser console** | The frontend domain is not allowed by the FastAPI CORS middleware settings. | Check `api/main.py`. Ensure that `allow_origins` is set to `["*"]` in development, or configured to match your exact frontend domain in production. |
-| **ML Engine shows zero-shot/disabled mode** | The model files ([isolation_forest.joblib](file:///e:/GitHub-Repos/AegisNet-IDS/models/isolation_forest.joblib)) are missing from the `models/` directory. | Run the training script manually: `python back-end/ml_services/train_model.py`. This will generate new model and scaler binaries. |
+| **ML Engine shows zero-shot/disabled mode** | The model files ([isolation_forest.joblib](file:///e:/GitHub-Repos/Anomkorx/models/isolation_forest.joblib)) are missing from the `models/` directory. | Run the training script manually: `python back-end/ml_services/train_model.py`. This will generate new model and scaler binaries. |
 | **VMware traffic is not being captured** | Promiscuous mode is disabled on the VMnet virtual switch, or Npcap is missing WinPcap compatibility. | Re-run the Npcap installer. Ensure the WinPcap compatibility mode checkbox is checked during installation. |
 
 ---
@@ -751,22 +751,22 @@ The table below describes common troubleshooting scenarios:
 ## Frequently Asked Questions (FAQs)
 
 #### Q: How does the system handle high-volume packet bursts (e.g., 10Gbps+ networks)?
-**A**: For high-volume networks, you can decouple the ingestion layer from the analysis workers by deploying the [Kafka Bridge](file:///e:/GitHub-Repos/AegisNet-IDS/back-end/core/kafka_bridge.py). This allows you to partition and distribute message consumption across a cluster of backend analysis instances.
+**A**: For high-volume networks, you can decouple the ingestion layer from the analysis workers by deploying the [Kafka Bridge](file:///e:/GitHub-Repos/Anomkorx/back-end/core/kafka_bridge.py). This allows you to partition and distribute message consumption across a cluster of backend analysis instances.
 
-#### Q: Can AegisNet CNS block attackers automatically on the Windows host firewall?
-**A**: Yes. If you configure `safe_mode: false` and `execute: true` under the `soar` block in [config.yaml](file:///e:/GitHub-Repos/AegisNet-IDS/config/config.yaml), the Windows Netsh firewall driver will add inbound block rules dynamically when it detects high-severity incidents.
+#### Q: Can Anomkorx CNS block attackers automatically on the Windows host firewall?
+**A**: Yes. If you configure `safe_mode: false` and `execute: true` under the `soar` block in [config.yaml](file:///e:/GitHub-Repos/Anomkorx/config/config.yaml), the Windows Netsh firewall driver will add inbound block rules dynamically when it detects high-severity incidents.
 
 #### Q: How often should the Isolation Forest model be retrained?
-**A**: We recommend retraining the model weekly or after significant changes to your network infrastructure. You can use the retraining scripts in [adaptive_learning.py](file:///e:/GitHub-Repos/AegisNet-IDS/back-end/core/adaptive_learning.py) to configure automated retraining crons.
+**A**: We recommend retraining the model weekly or after significant changes to your network infrastructure. You can use the retraining scripts in [adaptive_learning.py](file:///e:/GitHub-Repos/Anomkorx/back-end/core/adaptive_learning.py) to configure automated retraining crons.
 
 #### Q: Can I integrate external Threat Intelligence feeds?
-**A**: Yes. The system has built-in integration points in the threat intelligence module ([ip_reputation.py](file:///e:/GitHub-Repos/AegisNet-IDS/back-end/core/ip_reputation.py)). You can configure external API keys (like VirusTotal or AlienVault OTX) in `config.yaml` to enrich alert metadata.
+**A**: Yes. The system has built-in integration points in the threat intelligence module ([ip_reputation.py](file:///e:/GitHub-Repos/Anomkorx/back-end/core/ip_reputation.py)). You can configure external API keys (like VirusTotal or AlienVault OTX) in `config.yaml` to enrich alert metadata.
 
 ---
 
 ## Contributing & Code Standards
 
-We welcome contributions to AegisNet CNS! To maintain code quality:
+We welcome contributions to Anomkorx CNS! To maintain code quality:
 
 ### Formatting & Style
 * **Python**: Enforce PEP 8 styles using `black` and `flake8` auto-formatters.

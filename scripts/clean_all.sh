@@ -1,12 +1,12 @@
 #!/bin/bash
-# AegisNet SIEM — Complete Localhost Cleanup (Linux/macOS)
+# Anomkorx SIEM — Complete Localhost Cleanup (Linux/macOS)
 # Kills all processes on SIEM-related ports and common services.
 
 set -e
 
 PORTS=(2345 2346 2347 8000 1234 3456 6379 9200 27017)
 
-echo "=== AEGISNET SIEM — LOCALHOST CLEANUP ==="
+echo "=== ANOMKORX SIEM — LOCALHOST CLEANUP ==="
 echo "Target ports: ${PORTS[*]}"
 echo
 

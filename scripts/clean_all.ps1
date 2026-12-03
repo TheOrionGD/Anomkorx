@@ -1,9 +1,9 @@
-# AegisNet SIEM - Complete Localhost Cleanup (Windows PowerShell)
+# Anomkorx SIEM - Complete Localhost Cleanup (Windows PowerShell)
 # Kills all processes on SIEM-related ports and common services.
 
 $ports = @(2345, 2346, 2347, 8000, 1234, 3456, 6379, 9200, 27017)
 
-Write-Host "=== AEGISNET SIEM — LOCALHOST CLEANUP ===" -ForegroundColor Cyan
+Write-Host "=== ANOMKORX SIEM — LOCALHOST CLEANUP ===" -ForegroundColor Cyan
 Write-Host "Target ports: $($ports -join ', ')"
 Write-Host ""
 

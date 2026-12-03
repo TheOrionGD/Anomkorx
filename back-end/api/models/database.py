@@ -15,9 +15,9 @@ load_dotenv(dotenv_path=_PROJECT_ROOT / ".env", override=False)
 
 MONGODB_URL = os.environ.get(
     "MONGODB_URL",
-    "mongodb+srv://aegisnet:aegisnet@aegisnet.rzqvn80.mongodb.net/?appName=AegisNET",
+    "mongodb+srv://anomkorx:anomkorx@anomkorx.rzqvn80.mongodb.net/?appName=Anomkorx",
 )
-DATABASE_NAME = os.environ.get("DATABASE_NAME", "aegisnet")
+DATABASE_NAME = os.environ.get("DATABASE_NAME", "anomkorx")
 
 
 class Database:

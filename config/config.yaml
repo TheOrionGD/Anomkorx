@@ -24,8 +24,8 @@ paths:
 
 # Database Configuration - MongoDB Atlas Cloud
 database:
-  url: "mongodb+srv://aegisnet:aegisnet@aegisnet.rzqvn80.mongodb.net/?appName=AegisNET"
-  name: aegisnet
+  url: "mongodb+srv://anomkorx:anomkorx@anomkorx.rzqvn80.mongodb.net/?appName=Anomkorx"
+  name: anomkorx
 
 # SIEM Tactical Correlation
 siem:

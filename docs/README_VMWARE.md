@@ -1,6 +1,6 @@
 # CNS IDS: VMware & Windows 11 Configuration Guide
 
-This guide describes how to configure **VMware Workstation/Player** and **Windows 11** for accurate network traffic monitoring using the AegisNet IDS.
+This guide describes how to configure **VMware Workstation/Player** and **Windows 11** for accurate network traffic monitoring using the Anomkorx IDS.
 
 ## 1. Prerequisites
 

@@ -198,7 +198,7 @@ async def shutdown_event():
 @app.get("/")
 async def root():
     return {
-        "message": "CNS AegisNet SIEM API is ONLINE",
+        "message": "CNS Anomkorx SIEM API is ONLINE",
         "docs": "/docs",
         "status": "active",
         "timestamp": datetime.datetime.now(timezone.utc).isoformat(),

@@ -16,11 +16,11 @@ except ImportError:
 
 class AlertStorageService:
     """
-    Alert storage service for AegisNet.
-    Stores detection alerts to Elasticsearch index 'aegisnet-alerts'.
+    Alert storage service for Anomkorx.
+    Stores detection alerts to Elasticsearch index 'anomkorx-alerts'.
     """
 
-    INDEX_NAME = "aegisnet-alerts"
+    INDEX_NAME = "anomkorx-alerts"
 
     def __init__(self, es_url: str = "http://localhost:9200"):
         self.es_url = es_url

@@ -7,7 +7,7 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
     sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", errors="replace")
 """
-AegisNet SIEM - End-to-End Test Suite
+Anomkorx SIEM - End-to-End Test Suite
 ======================================
 Tests the full pipeline: API health -> Auth -> Alert Ingestion ->
 Analysis Pipeline → Incident Generation → SOAR → WebSocket events.
@@ -630,7 +630,7 @@ def phase_security():
 # ─────────────────────────────────────────────
 def print_report():
     print(f"\n{BOLD}{CYAN}{SEP1}{RESET}")
-    print(f"{BOLD}{CYAN}  AEGISNET SIEM - E2E TEST REPORT{RESET}")
+    print(f"{BOLD}{CYAN}  ANOMKORX SIEM - E2E TEST REPORT{RESET}")
     print(f"{BOLD}{CYAN}{SEP1}{RESET}")
 
     passed = [r for r in results if r["status"] == "PASS"]
@@ -689,7 +689,7 @@ def print_report():
 def main():
     global BASE_URL, WS_URL
 
-    parser = argparse.ArgumentParser(description="AegisNet SIEM E2E Test Suite")
+    parser = argparse.ArgumentParser(description="Anomkorx SIEM E2E Test Suite")
     parser.add_argument(
         "--base-url", default="http://localhost:8000", help="Base URL of the SIEM API"
     )
@@ -701,7 +701,7 @@ def main():
         + "/ws/events"
     )
 
-    print(f"\n{BOLD}{CYAN}  AegisNet SIEM - End-to-End Test Suite{RESET}")
+    print(f"\n{BOLD}{CYAN}  Anomkorx SIEM - End-to-End Test Suite{RESET}")
     print(f"  Target: {BASE_URL}")
     print(f"  Time  : {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
 

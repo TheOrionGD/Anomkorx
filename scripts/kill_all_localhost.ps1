@@ -1,4 +1,4 @@
-# AegisNet SIEM — Kill ALL Localhost Processes
+# Anomkorx SIEM — Kill ALL Localhost Processes
 # WARNING: This terminates EVERY process listening on 127.0.0.1
 # Use with caution. Recommended only for clean dev environment resets.
 

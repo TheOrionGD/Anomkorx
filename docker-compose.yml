@@ -1,4 +1,4 @@
-# AegisNet SIEM — Master Deployment Profile
+# Anomkorx SIEM — Master Deployment Profile
 # 
 # PROFILES:
 # - `infra`: Use this to start only the required backend databases and event buses (Postgres, Redis, Kafka, ELK), 

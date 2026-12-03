@@ -183,7 +183,7 @@ class ResponseEngine:
             timestamp = datetime.datetime.now(timezone.utc).isoformat()
             if action_type == ActionType.BLOCK:
                 rule = self._build_snort_block_rule(src_ip, incident_id)
-                self._append_to_file(self.snort_dynamic_rules_path, f"\n# AegisNet Auto-Block {timestamp}\n{rule}\n")
+                self._append_to_file(self.snort_dynamic_rules_path, f"\n# Anomkorx Auto-Block {timestamp}\n{rule}\n")
             
             fw_commands = self.driver.block_ip(src_ip) if action_type == ActionType.BLOCK else self.driver.rate_limit_ip(src_ip)
             for cmd in fw_commands:
@@ -195,7 +195,7 @@ class ResponseEngine:
         with self._lock:
             self._rule_sid_counter += 1
             sid = self._rule_sid_counter
-        return f'drop ip {src_ip} any -> any any (msg:"AEGISNET-AUTO-BLOCK incident={incident_id}"; sid:{sid}; rev:1;)'
+        return f'drop ip {src_ip} any -> any any (msg:"ANOMKORX-AUTO-BLOCK incident={incident_id}"; sid:{sid}; rev:1;)'
 
     def _append_to_file(self, path: Path, content: str) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)

@@ -1,5 +1,5 @@
 -- =========================================
--- CNS / AEGISNET SIEM - DATABASE INIT
+-- CNS / ANOMKORX SIEM - DATABASE INIT
 -- =========================================
 
 -- ================================
@@ -115,7 +115,7 @@ INSERT INTO users (username, email, password_hash, role)
 VALUES (
     'admin',
     'admin@cns.local',
-    '$2b$12$8HcA68ji0EXJeIGVfKDh2uSSmeDji3B7s5v6OSVkrdBJFWPse653y', -- password: AEGISNET-IDS@SECURE
+    '$2b$12$8HcA68ji0EXJeIGVfKDh2uSSmeDji3B7s5v6OSVkrdBJFWPse653y', -- password: ANOMKORX@SECURE
     'admin'
 )
 ON CONFLICT (username) DO NOTHING;

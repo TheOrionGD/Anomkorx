@@ -1,14 +1,14 @@
-# AegisNet CNS - System Analysis Document
+# Anomkorx CNS - System Analysis Document
 
 ## PROJECT INTRODUCTION
 
-AegisNet CNS (Cybersecurity Network System) is an advanced, real-time Security Information and Event Management (SIEM) platform integrated with Intrusion Detection System (IDS) capabilities. The system leverages Snort 3 for rule-based intrusion detection on live network traffic captured via libpcap/Npcap, enhanced by machine learning-driven anomaly detection using Isolation Forest algorithms. It provides comprehensive threat detection, event correlation, automated Security Orchestration, Automation, and Response (SOAR), and a modern web-based dashboard for security operations.
+Anomkorx CNS (Cybersecurity Network System) is an advanced, real-time Security Information and Event Management (SIEM) platform integrated with Intrusion Detection System (IDS) capabilities. The system leverages Snort 3 for rule-based intrusion detection on live network traffic captured via libpcap/Npcap, enhanced by machine learning-driven anomaly detection using Isolation Forest algorithms. It provides comprehensive threat detection, event correlation, automated Security Orchestration, Automation, and Response (SOAR), and a modern web-based dashboard for security operations.
 
-Designed for modern enterprise environments, including virtualized setups like VMware on Windows 11, AegisNet CNS addresses the need for proactive network security in dynamic, high-volume traffic scenarios. The project features a microservices architecture with Python/FastAPI backend, React/Vite frontend, and support for distributed data stores (PostgreSQL, MongoDB Atlas, Elasticsearch, Redis event bus, Kafka).
+Designed for modern enterprise environments, including virtualized setups like VMware on Windows 11, Anomkorx CNS addresses the need for proactive network security in dynamic, high-volume traffic scenarios. The project features a microservices architecture with Python/FastAPI backend, React/Vite frontend, and support for distributed data stores (PostgreSQL, MongoDB Atlas, Elasticsearch, Redis event bus, Kafka).
 
 ## ABSTRACT
 
-AegisNet CNS represents a next-generation cybersecurity solution combining signature-based detection (Snort), unsupervised ML anomaly detection, SIEM correlation, and SOAR automation. Live packet capture ensures zero-delay threat visibility, while adaptive ML models (contamination=0.05, anomaly threshold=-0.45) identify subtle deviations in traffic patterns. The system processes alerts in real-time via Redis pub/sub, correlates events over 5-minute windows, and orchestrates responses (in safe mode by default).
+Anomkorx CNS represents a next-generation cybersecurity solution combining signature-based detection (Snort), unsupervised ML anomaly detection, SIEM correlation, and SOAR automation. Live packet capture ensures zero-delay threat visibility, while adaptive ML models (contamination=0.05, anomaly threshold=-0.45) identify subtle deviations in traffic patterns. The system processes alerts in real-time via Redis pub/sub, correlates events over 5-minute windows, and orchestrates responses (in safe mode by default).
 
 Key differentiators include VMware-optimized promiscuous mode capture, IP reputation checks, threat intel integration (NVD API), and a responsive React dashboard with WebSocket live updates for alerts, anomalies, incidents, timelines, and top IPs. Deployable via Docker Compose, it scales from development to production, supporting Windows/Linux/VM environments.
 
@@ -36,7 +36,7 @@ Traditional IDS/SIEM systems suffer from:
 - **Manual Response**: Slow triage/remediation.
 - **Legacy UIs**: Poor real-time visualization.
 
-AegisNet CNS solves these with live capture, unsupervised ML, correlation engines, SOAR, and modern UI.
+Anomkorx CNS solves these with live capture, unsupervised ML, correlation engines, SOAR, and modern UI.
 
 ## PYTHON LIBRARIES USED
 
@@ -80,7 +80,7 @@ Limitations: Reactive (post-breach), high TCO, poor virtualization support.
 
 ## PROPOSED SYSTEM
 
-AegisNet CNS hybrid:
+Anomkorx CNS hybrid:
 - **Ingestion**: Live Snort alerts → bridge → Redis.
 - **Detection**: Rules + ML (features: windowed stats, IP rep).
 - **Analysis**: Correlation (5-min windows, severity thresholds), threat intel.
@@ -140,7 +140,7 @@ Configurable via YAML; Docker-deployable.
 
 ## CONCLUSION AND FUTURE ENHANCEMENT
 
-AegisNet CNS delivers robust, real-time network security surpassing traditional systems via ML-Snort synergy and automation.
+Anomkorx CNS delivers robust, real-time network security surpassing traditional systems via ML-Snort synergy and automation.
 
 **Achievements**:
 - Live detection/response.

@@ -23,14 +23,14 @@ def create_database():
         cur = conn.cursor()
         
         # Check if database exists
-        cur.execute("SELECT 1 FROM pg_catalog.pg_database WHERE datname = 'aegisnet'")
+        cur.execute("SELECT 1 FROM pg_catalog.pg_database WHERE datname = 'anomkorx'")
         exists = cur.fetchone()
         
         if not exists:
-            cur.execute('CREATE DATABASE aegisnet')
-            print("Database 'aegisnet' created successfully.")
+            cur.execute('CREATE DATABASE anomkorx')
+            print("Database 'anomkorx' created successfully.")
         else:
-            print("Database 'aegisnet' already exists.")
+            print("Database 'anomkorx' already exists.")
             
         cur.close()
         conn.close()

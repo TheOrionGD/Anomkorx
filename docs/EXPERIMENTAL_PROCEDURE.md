@@ -1,6 +1,6 @@
-# AegisNet CNS: Experimental Procedure
+# Anomkorx CNS: Experimental Procedure
 
-This document outlines the systematic procedure for conducting experimental evaluations of the AegisNet Cyber Security Network System (CNS). The goal is to validate the system's detection accuracy, response latency, and overall effectiveness against various network threats.
+This document outlines the systematic procedure for conducting experimental evaluations of the Anomkorx Cyber Security Network System (CNS). The goal is to validate the system's detection accuracy, response latency, and overall effectiveness against various network threats.
 
 ---
 
@@ -27,7 +27,7 @@ Ensure all core services are running:
 # 1. Start Infrastructure (Databases, Redis)
 docker-compose --profile infra up -d
 
-# 2. Start AegisNet Backend
+# 2. Start Anomkorx Backend
 python run_system.py
 
 # 3. Start React Dashboard
